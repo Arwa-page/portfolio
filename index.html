@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>أروى سالم المسرورية | مصممة محتوى بصري</title>
+    <meta name="description" content="خدمات تصميم من سلطنة عُمان">
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <meta property="og:title" content="أروى سالم المسرورية | مصممة محتوى بصري">
+    <meta property="og:description" content="خدمات تصميم من سلطنة عُمان">
+    <meta property="og:image" content="images/og-image.jpg">
+    <meta property="og:type" content="website">
+
+    <!-- شاشة التحميل: أنماطها مضمّنة هنا لتظهر فوراً قبل وصول أي ملف خارجي -->
+    <style>
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            background:
+                radial-gradient(circle at 70% 20%, rgba(76, 29, 149, 0.35) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(14, 116, 144, 0.25) 0%, transparent 40%),
+                linear-gradient(180deg, #030712 0%, #0b0f19 50%, #020617 100%);
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #preloader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+        html.is-loading { overflow: hidden; }
+
+        .preloader-orbit {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-top-color: #f472b6;
+            border-right-color: #a5f3fc;
+            box-shadow: 0 0 24px rgba(192, 132, 252, 0.25);
+            animation: preloader-spin 1.1s linear infinite;
+        }
+        .preloader-orbit::after {
+            content: "";
+            position: absolute;
+            inset: 22px;
+            border-radius: 50%;
+            background: #e9e6f5;
+            box-shadow: 0 0 14px rgba(192, 132, 252, 0.8), 0 0 30px rgba(103, 232, 249, 0.4);
+            animation: preloader-pulse 2s ease-in-out infinite;
+        }
+        .preloader-text {
+            margin: 0;
+            font-family: 'Tajawal', system-ui, sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 0;
+            color: rgba(248, 250, 252, 0.6);
+        }
+        @keyframes preloader-spin { to { transform: rotate(360deg); } }
+        @keyframes preloader-pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) {
+            .preloader-orbit, .preloader-orbit::after { animation: none; }
+            #preloader { transition-duration: 0.01ms; }
+        }
+    </style>
+    <noscript><style>#preloader { display: none; } html.is-loading { overflow: auto; }</style></noscript>
+    <script>document.documentElement.classList.add('is-loading');</script>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Almarai للعناوين الكبيرة + Tajawal للنصوص -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+
+<body>
+
+    <!-- شاشة التحميل: تختفي عند اكتمال الصفحة والخطوط والنجوم -->
+    <div id="preloader" role="status" aria-live="polite">
+        <div class="preloader-orbit" aria-hidden="true"></div>
+        <p class="preloader-text">جارٍ التحميل…</p>
+    </div>
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <!-- Navigation (Left Side) -->
+            <nav id="main-navigation" class="main-nav" aria-label="التنقل الرئيسي">
+                <ul class="nav-list">
+                    <li><a href="#portfolio">المشاريع</a></li>
+                    <li><a href="#about">عني</a></li>
+                    <li><a href="#services">خدماتي</a></li>
+                    <li><a href="#contact">تواصل معي</a></li>
+                </ul>
+            </nav>
+
+            <!-- Call to Action (Right Side) -->
+            <a href="https://wa.me/96890134215" class="chat-button" aria-label="تواصل معي عبر الواتساب">
+                <i class="fa-brands fa-whatsapp whatsapp-icon" aria-hidden="true"></i>
+                <span>دردش</span>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="menu-toggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="main-navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">أروى سالم <span class="last-name">المسرورية</span></h1>
+                <p class="hero-subtitle">مصممة محتوى بصري</p>
+            </div>
+
+            <!-- سهم التوجيه للأسفل -->
+            <a href="#portfolio" class="scroll-down" aria-label="انتقل إلى الأعمال">
+                <svg class="scroll-down-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 9l7 7 7-7"/>
+                </svg>
+            </a>
+
+            <!-- الفاصل بين الهيرو والأعمال -->
+            <div class="section-divider" aria-hidden="true"></div>
+        </section>
+
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="portfolio-section" aria-labelledby="portfolio-title">
+            <div class="portfolio-container">
+
+                <!-- عنوان القسم -->
+                <header class="section-header">
+                    <h2 id="portfolio-title" class="section-title">مشاريع مختارة</h2>
+                </header>
+
+                <!-- شبكة المشاريع (Minimalist Grid) -->
+                <div class="projects-grid">
+
+                    <!-- المشروع الأول -->
+                    <article class="project-card open-modal" data-modal="modal-project-1" role="button" tabindex="0">
+                        <div class="project-image-wrapper">
+                            <img src="images/project-1/shot-1.jpg" alt="تصوير منتجات العناية الشخصية" class="project-img">
+                        </div>
+                        <span class="project-action" aria-hidden="true">
+                            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                        </span>
+                        <div class="project-info">
+                            <div class="project-heading">
+                                <h3 class="project-title">تصوير منتجات العناية الشخصية</h3>
+                            </div>
+                            <ul class="project-tags">
+                                <li>تصوير بالهاتف</li>
+                                <li>استبدال خلفيات</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- المشروع الثاني -->
+                    <article class="project-card open-modal" data-modal="modal-project-2" role="button" tabindex="0">
+                        <div class="project-image-wrapper">
+                            <img src="images/project-2/cover.jpg" alt="موقع ويب شخصي" class="project-img">
+                        </div>
+                        <span class="project-action" aria-hidden="true">
+                            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                        </span>
+                        <div class="project-info">
+                            <div class="project-heading">
+                                <h3 class="project-title">موقع ويب شخصي</h3>
+                            </div>
+                            <ul class="project-tags">
+                                <li>تصميم_ويب</li>
+                                <li>واجهات_مستخدم</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- المشروع الثالث -->
+                    <article class="project-card open-modal" data-modal="modal-project-3" role="button" tabindex="0">
+                        <div class="project-image-wrapper">
+                            <img src="images/project-3/shot-1.jpg" alt="تصميم بطاقات عمل" class="project-img">
+                        </div>
+                        <span class="project-action" aria-hidden="true">
+                            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                        </span>
+                        <div class="project-info">
+                            <div class="project-heading">
+                                <h3 class="project-title">تصميم بطاقات عمل</h3>
+                            </div>
+                            <ul class="project-tags">
+                                <li>بطاقات_عمل</li>
+                                <li>تصميم_مطبوعات</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- المشروع الرابع -->
+                    <article class="project-card project-card--placeholder" aria-label="مشروع قادم">
+                        <div class="placeholder-content">
+                            <span class="placeholder-index" aria-hidden="true">04</span>
+                            <i class="fa-regular fa-clock placeholder-icon" aria-hidden="true"></i>
+                            <p class="placeholder-label">مشروع قادم قريباً</p>
+                        </div>
+                    </article>
+
+                    <!-- المشروع الخامس -->
+                    <article class="project-card project-card--placeholder" aria-label="مشروع قادم">
+                        <div class="placeholder-content">
+                            <span class="placeholder-index" aria-hidden="true">05</span>
+                            <i class="fa-regular fa-clock placeholder-icon" aria-hidden="true"></i>
+                            <p class="placeholder-label">مشروع قادم قريباً</p>
+                        </div>
+                    </article>
+
+                    <!-- المشروع السادس -->
+                    <article class="project-card project-card--placeholder" aria-label="مشروع قادم">
+                        <div class="placeholder-content">
+                            <span class="placeholder-index" aria-hidden="true">06</span>
+                            <i class="fa-regular fa-clock placeholder-icon" aria-hidden="true"></i>
+                            <p class="placeholder-label">مشروع قادم قريباً</p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- About + Services (قسم واحد بعمودين على الشاشات الكبيرة) -->
+        <section id="about" class="about-section" aria-labelledby="about-title">
+            <div class="about-container">
+                <div class="about-grid">
+
+                    <!-- عني -->
+                    <div class="about-col">
+                        <header class="section-header">
+                            <h2 id="about-title" class="section-title">عني</h2>
+                        </header>
+
+                        <div class="about-text">
+                            <p>بدأ شغفي بالتصميم الجرافيكي أثناء دراستي لبكالوريوس العلاقات العامة في جامعة التقنية والعلوم التطبيقية، حيث تعرفت من خلال بعض المقررات والمشاريع الدراسية على هذا المجال، مما زاد من اهتمامي به.</p>
+                            <p>بعد التخرج، واصلت التعلم وتطوير مهاراتي ذاتياً، وتعرفت على برامج مثل <span class="latin" dir="ltr">Photoshop</span> و<span class="latin" dir="ltr">Illustrator</span> و<span class="latin" dir="ltr">After Effects</span>، إلى جانب استكشاف إمكانات أدوات الذكاء الاصطناعي في التصميم.</p>
+                        </div>
+                    </div>
+
+                    <!-- خدماتي -->
+                    <section id="services" class="services-col" aria-labelledby="services-title">
+                        <header class="section-header">
+                            <h2 id="services-title" class="section-title">خدماتي</h2>
+                        </header>
+
+                        <!-- الأرقام (01، 02) تُولَّد من CSS تلقائياً؛ أضيفي عنصر li جديداً وسيأخذ الرقم التالي -->
+                        <ol class="services-list">
+
+                            <li class="service-item">
+                                <h3 class="service-title">إدارة حسابات التواصل الاجتماعي</h3>
+                                <p class="service-text">خطط محتوى ونشر أسبوعية أو شهرية.</p>
+                            </li>
+
+                            <li class="service-item">
+                                <h3 class="service-title">التصميم حسب الطلب</h3>
+                                <p class="service-text">تصاميم رقمية ومطبوعة.</p>
+                            </li>
+
+                        </ol>
+                    </section>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact (خاتمة الصفحة) -->
+        <section id="contact" class="contact-section" aria-labelledby="contact-title">
+            <div class="contact-container">
+
+                <header class="section-header">
+                    <h2 id="contact-title" class="section-title">تواصل معي</h2>
+                </header>
+
+                <div class="contact-links">
+
+                    <!-- الزر الرئيسي: واتساب -->
+                    <a href="https://wa.me/96890134215" class="contact-btn contact-btn--primary" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-whatsapp contact-btn-icon" aria-hidden="true"></i>
+                        <span>دردش معي</span>
+                    </a>
+
+                    <!-- الزر الثانوي: البريد. استبدلي العنوان أدناه ببريدك الشخصي (في href فقط) -->
+                    <a href="mailto:your@email.com" class="contact-btn contact-btn--secondary">
+                        <i class="fa-regular fa-envelope contact-btn-icon" aria-hidden="true"></i>
+                        <span>راسلني</span>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <p class="footer-text">
+            <span class="footer-rights">جميع الحقوق محفوظة © 2026</span>
+            <span class="footer-sep" aria-hidden="true">|</span>
+            <span class="footer-credit">تم التصميم والتطوير بواسطة أروى سالم المسرورية</span>
+        </p>
+    </footer>
+
+    <!-- ======================================================
+     النافذة المنبثقة للمشروع 1 (نمط Lightbox)
+     ====================================================== -->
+    <div id="modal-project-1" class="modal-overlay" aria-hidden="true">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-p1-title" tabindex="-1">
+
+            <!-- زر الإغلاق (أعلى الشاشة) -->
+            <button class="modal-close" type="button" aria-label="إغلاق النافذة">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+
+            <!-- أسهم التنقل على جانبي الشاشة -->
+            <button class="slider-arrow prev-arrow" type="button" aria-label="الصورة السابقة">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+            </button>
+            <button class="slider-arrow next-arrow" type="button" aria-label="الصورة التالية">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
+            </button>
+
+            <div class="modal-body" role="group" aria-roledescription="معرض صور" aria-label="معرض صور المشروع">
+
+                <div class="slider-viewport">
+                    <div class="slider-track">
+
+                        <!-- الشريحة 0: بطاقة النبذة -->
+                        <div class="modal-slide intro-slide" data-index="0">
+                            <h2 id="modal-p1-title" class="modal-title">نبذة عن المشروع</h2>
+                            <p class="modal-summary-text">مشروع مخصص لملف أعمالي (لم يُنفَّذ لعميل فعلي) يتضمن خمس لقطات متنوعة لمنتج عناية شخصية، صُممت لتناسب منصة إنستغرام وتيك توك. اعتمدت أسلوب تصوير قريب وملموس يبتعد عن برود الإعلانات التقليدية. صورت المنتج بهاتفي ثم استبدلت الخلفيات باستخدام أدوات الذكاء الاصطناعي.</p>
+                        </div>
+
+                        <!-- الشريحة 1 -->
+                        <div class="modal-slide" data-index="1" data-tag="Hero Shot" data-title="اللقطة الرئيسية">
+                            <img src="images/project-1/shot-1.jpg" alt="[Hero Shot] — اللقطة الرئيسية" class="slide-img" decoding="async">
+                        </div>
+
+                        <!-- الشريحة 2 -->
+                        <div class="modal-slide" data-index="2" data-tag="Kit Overview" data-title="عرض محتويات العلبة">
+                            <img src="images/project-1/shot-2.jpg" alt="[Kit Overview] — عرض محتويات العلبة" class="slide-img" loading="lazy" decoding="async">
+                        </div>
+
+                        <!-- الشريحة 3 -->
+                        <div class="modal-slide" data-index="3" data-tag="Close-Up Shot" data-title="لقطات مقربة للمنتج">
+                            <img src="images/project-1/shot-3.jpg" alt="[Close-Up Shot] — لقطات مقربة للمنتج" class="slide-img" loading="lazy" decoding="async">
+                        </div>
+
+                        <!-- الشريحة 4 -->
+                        <div class="modal-slide" data-index="4" data-tag="Infographic Shot" data-title="لقطة مواصفات المنتج">
+                            <img src="images/project-1/shot-4.jpg" alt="[Infographic Shot] — لقطة مواصفات المنتج" class="slide-img" loading="lazy" decoding="async">
+                        </div>
+
+                        <!-- الشريحة 5 -->
+                        <div class="modal-slide" data-index="5" data-tag="In-Use Shot" data-title="لقطة سياقية">
+                            <img src="images/project-1/shot-5.jpg" alt="[In-Use Shot] — لقطة سياقية" class="slide-img" loading="lazy" decoding="async">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="slider-dots" role="group" aria-label="التنقل بين الصور"></div>
+
+                <div class="modal-caption">
+                    <span class="caption-tag" dir="ltr"></span>
+                    <span class="caption-sep" aria-hidden="true">·</span>
+                    <span class="caption-title"></span>
+                    <span class="slide-counter sr-only" aria-live="polite"></span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================
+     النافذة المنبثقة للمشروع 2 (نفس القالب: انسخي هذه الكتلة لكل مشروع جديد
+     وغيّري فقط: id النافذة، id العنوان، النبذة، والشرائح)
+     ====================================================== -->
+    <div id="modal-project-2" class="modal-overlay" aria-hidden="true">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-p2-title" tabindex="-1">
+
+            <button class="modal-close" type="button" aria-label="إغلاق النافذة">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+
+            <button class="slider-arrow prev-arrow" type="button" aria-label="الصورة السابقة">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+            </button>
+            <button class="slider-arrow next-arrow" type="button" aria-label="الصورة التالية">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
+            </button>
+
+            <div class="modal-body" role="group" aria-roledescription="معرض صور" aria-label="معرض صور المشروع">
+
+                <div class="slider-viewport">
+                    <div class="slider-track">
+
+                        <!-- الشريحة 0: بطاقة النبذة -->
+                        <div class="modal-slide intro-slide" data-index="0">
+                            <h2 id="modal-p2-title" class="modal-title">نبذة عن المشروع</h2>
+                            <p class="modal-summary-text">هذا الموقع الذي تتصفحه الآن هو مشروع صممته وطورته بنفسي بالكامل. استوحيت ألوانه من الأفق ليعبر عن الابداع والتفاني. واخترت خلفية حيوية بها نجوم تتحرك بهدوء دون أن تشتت التركيز. واعتمدت أسلوب الحد الأدنى (Minimalist) في توزيع العناصر ليكون التصفح مريحاً ونظيفاً.</p>
+                        </div>
+
+                        <!-- الشريحة 1 -->
+                        <div class="modal-slide" data-index="1" data-tag="Hero Section" data-title="الواجهة الرئيسية والترحيبية">
+                            <img src="images/project-2/shot-1.jpg" alt="[Hero Section] — الواجهة الرئيسية والترحيبية" class="slide-img" decoding="async">
+                        </div>
+
+                        <!-- الشريحة 2 -->
+                        <div class="modal-slide" data-index="2" data-tag="Portfolio Grid" data-title="شبكة المشاريع">
+                            <img src="images/project-2/shot-2.jpg" alt="[Portfolio Grid] — شبكة المشاريع" class="slide-img" loading="lazy" decoding="async">
+                        </div>
+
+                        <!-- الشريحة 3 -->
+                        <div class="modal-slide" data-index="3" data-tag="About & Services" data-title="قسم الخدمات والتواصل">
+                            <img src="images/project-2/shot-3.jpg" alt="[About & Services] — قسم الخدمات والتواصل" class="slide-img" loading="lazy" decoding="async">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="slider-dots" role="group" aria-label="التنقل بين الصور"></div>
+
+                <div class="modal-caption">
+                    <span class="caption-tag" dir="ltr"></span>
+                    <span class="caption-sep" aria-hidden="true">·</span>
+                    <span class="caption-title"></span>
+                    <span class="slide-counter sr-only" aria-live="polite"></span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- النافذة المنبثقة للمشروع 3 -->
+    <div id="modal-project-3" class="modal-overlay" aria-hidden="true">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-p3-title" tabindex="-1">
+
+            <button class="modal-close" type="button" aria-label="إغلاق النافذة">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+
+            <button class="slider-arrow prev-arrow" type="button" aria-label="الصورة السابقة">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+            </button>
+            <button class="slider-arrow next-arrow" type="button" aria-label="الصورة التالية">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
+            </button>
+
+            <div class="modal-body" role="group" aria-roledescription="معرض صور" aria-label="معرض صور المشروع">
+
+                <div class="slider-viewport">
+                    <div class="slider-track">
+
+                        <!-- الشريحة 0: بطاقة النبذة -->
+                        <div class="modal-slide intro-slide" data-index="0">
+                            <h2 id="modal-p3-title" class="modal-title">نبذة عن المشروع</h2>
+                            <p class="modal-summary-text">أربع نماذج لبطاقات عمل صممتها خلال فترة تدريبي الصيفي في 2023 في المعهد العالي للقضاء، واستلهمت ألوانها وتصميمها من شعار المؤسسة. سلّمتُ التصاميم وقيّمها رئيس القسم والمشرف الخاص بي، ثم عدّلتها بناءً على ملاحظاتهما، وأرسلتُ النسخ النهائية بعد انتهاء فترة التدريب؛ لذلك لا أعلم إن اعتُمدت رسمياً أم لا.</p>
+                        </div>
+
+                        <!-- الشريحة 1 -->
+                        <div class="modal-slide" data-index="1" data-tag="Model 1" data-title="نموذج 1">
+                            <img src="images/project-3/shot-1.jpg" alt="[Model 1] — نموذج 1" class="slide-img" decoding="async">
+                        </div>
+
+                        <!-- الشريحة 2 -->
+                        <div class="modal-slide" data-index="2" data-tag="Model 2" data-title="نموذج 2">
+                            <img src="images/project-3/shot-2.jpg" alt="[Model 2] — نموذج 2" class="slide-img" loading="lazy" decoding="async">
+                        </div>
+
+                        <!-- الشريحة 3 -->
+                        <div class="modal-slide" data-index="3" data-tag="Model 3" data-title="نموذج 3">
+                            <img src="images/project-3/shot-3.jpg" alt="[Model 3] — نموذج 3" class="slide-img" loading="lazy" decoding="async">
+                        </div>
+
+                        <!-- الشريحة 4 -->
+                        <div class="modal-slide" data-index="4" data-tag="Model 4" data-title="نموذج 4">
+                            <img src="images/project-3/shot-4.jpg" alt="[Model 4] — نموذج 4" class="slide-img" loading="lazy" decoding="async">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="slider-dots" role="group" aria-label="التنقل بين الصور"></div>
+
+                <div class="modal-caption">
+                    <span class="caption-tag" dir="ltr"></span>
+                    <span class="caption-sep" aria-hidden="true">·</span>
+                    <span class="caption-title"></span>
+                    <span class="slide-counter sr-only" aria-live="polite"></span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- عنصر الخلفية -->
+    <div id="tsparticles"></div>
+
+    <!-- رابط المكتبة -->
+    <!-- defer: لا يعطّل عرض الصفحة، وتُنفَّذ السكربتات بالترتيب -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js" defer></script>
+
+    <!-- ملف الكود js -->
+    <script src="js/script.js" defer></script>
+
+    <!-- إخفاء شاشة التحميل: ننتظر الصفحة والخطوط والنجوم، وبحد أقصى 8 ثوانٍ حتى لا تعلق الشاشة أبداً -->
+    <script>
+        (function () {
+            var done = false;
+            var pending = 3; // load + fonts + particles
+            var root = document.documentElement;
+
+            function finish() {
+                if (done) return;
+                done = true;
+                var el = document.getElementById('preloader');
+                root.classList.remove('is-loading');
+                if (el) {
+                    el.classList.add('is-done');
+                    setTimeout(function () { el.remove(); }, 800);
+                }
+            }
+            function step() { if (--pending <= 0) finish(); }
+
+            if (document.readyState === 'complete') step();
+            else window.addEventListener('load', step, { once: true });
+
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(step, step);
+            else step();
+
+            // يُطلقه script.js عند انتهاء تحميل النجوم (أو فشله)
+            document.addEventListener('particles-ready', step, { once: true });
+
+            setTimeout(finish, 8000);
+        })();
+    </script>
+
+</body>
+</html>
