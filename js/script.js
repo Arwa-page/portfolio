@@ -8,10 +8,13 @@ window.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  // على الهواتف نقلل عدد النجوم؛ الفرق غير ملحوظ على الشاشة الصغيرة
-  const isMobile = window.matchMedia("(max-width: 640px)").matches;
+  // حد واحد للشاشات الصغيرة (هاتف + آيباد صغير)، وهو نفس حد 768px في style.css
+  // الشاشات الصغيرة: عدد نجوم ثابت وأصغر حجماً، وشهاب يبدأ من الجهة اليمنى ليقطع مساراً مرئياً
+  const phoneQuery = window.matchMedia("(max-width: 768px)");
+  // احترام إعداد "تقليل الحركة" في النظام (وميض النجوم والشهب يعملان من JS)
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  tsParticles.load("tsparticles", {
+  const buildOptions = (isPhone, reduceMotion) => ({
     fpsLimit: 30, // حركة النجوم بطيئة ولا تحتاج 60 إطاراً
     background: {
       color: {
@@ -20,9 +23,9 @@ window.addEventListener("DOMContentLoaded", () => {
     },
     particles: {
       number: {
-        value: isMobile ? 80 : 150,
+        value: isPhone ? 48 : 150,
         density: {
-          enable: true,
+          enable: !isPhone, // على الهاتف عدد ثابت؛ لا تخفيض مزدوج مع قسمة المساحة
           area: 800
         }
       },
@@ -42,32 +45,30 @@ window.addEventListener("DOMContentLoaded", () => {
       opacity: {
         value: { min: 0.2, max: 0.9 },
         animation: {
-          enable: true,
+          enable: !reduceMotion,
           speed: 0.5,
           sync: false
         }
       },
       size: {
-        value: { min: 0.6, max: 1.8 }
+        value: { min: isPhone ? 0.5 : 0.6, max: isPhone ? 1.5 : 1.8 }
       },
       move: {
         enable: false
       }
     },
-    emitters: {
+    emitters: reduceMotion ? [] : {
       direction: "top-right",
       rate: {
         quantity: 1,
-        delay: 6
+        delay: isPhone ? 8 : 6
       },
       size: {
         width: 0,
         height: 0
       },
-      position: {
-        x: 15,
-        y: 25
-      },
+      // الهاتف: من أعلى اليمين ليعبر الشهاب عرض الشاشة كله بدل ~58px فقط
+      position: isPhone ? { x: 90, y: 10 } : { x: 15, y: 25 },
       particles: {
         size: {
           value: { min: 1, max: 2.2 }
@@ -104,12 +105,39 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     },
     detectRetina: true
-  }).then((container) => {
-    particlesContainer = container;
-    document.dispatchEvent(new Event("particles-ready"));
-  }).catch(() => {
-    document.dispatchEvent(new Event("particles-ready"));
   });
+
+  // التشغيل متسلسل: لا تتداخل إعادة التهيئة مع تحميل لم ينتهِ بعد
+  let queue = Promise.resolve();
+
+  function startParticles() {
+    queue = queue
+      .then(() => {
+        if (particlesContainer) {
+          particlesContainer.destroy();
+          particlesContainer = null;
+        }
+        return tsParticles.load(
+          "tsparticles",
+          buildOptions(phoneQuery.matches, motionQuery.matches)
+        );
+      })
+      .then((container) => {
+        particlesContainer = container;
+        // إن كانت نافذة مشروع مفتوحة أثناء إعادة التهيئة تبقى الحركة متوقفة خلفها
+        if (container && document.querySelector(".modal-overlay.active")) container.pause();
+        document.dispatchEvent(new Event("particles-ready"));
+      })
+      .catch(() => {
+        document.dispatchEvent(new Event("particles-ready"));
+      });
+  }
+
+  startParticles();
+
+  // إعادة بناء النجوم فقط عند عبور الحد (تدوير الجهاز أو تغيير حجم النافذة)، وليس عند كل تغيير في العرض
+  phoneQuery.addEventListener("change", startParticles);
+  motionQuery.addEventListener("change", startParticles);
 });
 
 // ==========================================
@@ -411,4 +439,4 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggleArrow = () => arrow.classList.toggle("is-hidden", window.scrollY > 80);
   window.addEventListener("scroll", toggleArrow, { passive: true });
   toggleArrow();
-});
+});رر
