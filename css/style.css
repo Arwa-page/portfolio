@@ -1,32 +1,56 @@
-/* ==========================================
-   1. الإعدادات العامة وإعادة الضبط (Base & Reset)
-   ========================================== */
+/* #region اعدادات اساسية */
 
-/* ضبط صندوق العناصر ليشمل الحواف والمسافات الداخلية */
+/* قاعدة ضبط الصندوق */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* تنسيقات جسم الصفحة الرئيسي */
-/* ألوان مستمدة من لوحة الخلفية: البنفسجي الغامق للفواصل، والبنفسجي/الفيروزي الفاتح للتفاصيل */
+/* المتغيرات */
 :root {
-  --deep-violet: 76, 29, 149;     /* نفس لون توهج الخلفية */
-  --nebula-violet: #c084fc;       /* لون نجوم السديم */
-  --turquoise: #a5f3fc;           /* لون نجوم الفيروز */
+  /* #region متغيرات الالوان */
 
-  /* نصف قطر موحّد لكل البطاقات (المشاريع، عني، خدماتي) */
+  /* الوردي */
+  --pink:        #f472b6;   /* عنوان المهنة، سهم الهيرو، أرقام الخدمات، حد الخدمات، النافذة المنبثقة */
+  --pink-strong: #ec4899;   /* حدود المشاريع، خط انتقال الصور */
+  --pink-soft:   #f9a8d4;   /* حلقة التركيز بالكيبورد */
+
+  /* البنفسجي */
+  --violet:      #8b5cf6;   /* أزرار التواصل، حد زر البريد، خط انتقال الصور */
+  --violet-soft: #c084fc;   /* حد بطاقة الخدمات */
+  --violet-rgb:  139, 92, 246;   /* توهج الهيرو والفاصل، بطاقات المشاريع، عني وخدماتي، خط الانتقال */
+  --deep-violet: 76, 29, 149;   /* خط الفاصل أعلى التذييل */
+
+  /* الفيروزي */
+  --cyan:        #06b6d4;   /* أزرار التواصل، حدود المشاريع، خط انتقال الصور */
+  --cyan-bright: #3ddcf5;   /* عنوان المهنة، حد بطاقة الخدمات */
+  --turquoise:   #a5f3fc;   /* أسماء البرامج في "عني"، وسوم المشاريع عند التمرير */
+
+  /* الداكن */
+  --bg-deep:     #030712;   /* خلفية الصفحة وبطاقات المشاريع */
+  --bg-mid:      #0b0f19;   /* منتصف خلفية الصفحة */
+  --surface-rgb: 8, 11, 22;     /* خلفية البطاقات وتعتيم صور المشاريع */
+  --panel:       rgba(24, 27, 42, 0.9);   /* خلفية الصور والنبذة في النافذة المنبثقة */
+
+  /* النصوص */
+  --text:        #f8fafc;   /* النص الأساسي وعناوين الأقسام */
+  --text-soft:   #e9e6f5;   /* العنوان الرئيسي في الهيرو ونجمة الفاصل */
+
+  /* التدرجات المتكررة */
+  --grad-brand:  linear-gradient(135deg, var(--pink-strong) 0%, var(--violet) 50%, var(--cyan) 100%);   /* حدود المشاريع */
+  --grad-cta:    linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);   /* زر واتساب وأزرار التواصل عند التمرير */
+
+  /* #endregion */
+
+  /* متغيرات اخرى */
+  /* قيمة واحدة لاستدارة زوايا كل البطاقات (المشاريع، عني، خدماتي) */
   --radius-card: 8px;
-
-  /* طبقة الأقسام الداكنة (الأعمال والخدمات) */
-  --band-alpha: 0.42;                      /* أقصى ظلمة في وسط القسم (خُفّضت من 0.55 حتى لا تبدو النجوم كأنها تنطفئ داخل القسم) */
-
-  /* الحشوة العمودية الموحدة لكل قسم: 48px جوال ← 80px سطح مكتب.
-     المسافة بين محتوى قسمين متجاورين = حشوتان، أي 96px جوال ← 160px سطح مكتب (ضمن المعتاد 96–160px) */
+  /* الطبقة السوداء خلف قسمي الأعمال والتواصل */
+  --band-alpha: 0.42;
+  /* المسافة الفاصلة بين الاقسام */
   --section-y: clamp(3rem, 7vw, 5rem);
-  /* طول التدرج في أعلى القسم وأسفله. كان 48–80px فقط فيظهر طرف الطبقة كحزمة؛ صار 96–176px فيذوب تدريجياً.
-     min(..., 42%) يمنع تداخل التدرجين في قسم قصير كقسم التواصل (42% + 42% < 100%) */
+  /* طول التدرج الذي تتلاشى فيه الطبقة الداكنة أعلى القسم وأسفله */
   --band-fade: min(clamp(6rem, 16vw, 11rem), 42%);
 }
 
@@ -39,12 +63,11 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'Tajawal', sans-serif;
-  color: #f8fafc;
+  color: var(--text);
 }
+/* #endregion */
 
-/* ==========================================
-   2. الخلفيات والتأثيرات التفاعلية (Background & Particles)
-   ========================================== */
+/* #region الخلفية */
 
 /* حاوية جزيئات tsParticles لتغطية خلفية الصفحة */
 #tsparticles {
@@ -54,11 +77,26 @@ body {
   z-index: -1;
   width: 100%;
   height: 100%;
-  background: 
+  height: 100lvh; /* لا يتغير مع انكماش شريط المتصفح في الجوال، فلا ترتد النجوم */
+  background:
     radial-gradient(circle at 70% 20%, rgba(76, 29, 149, 0.35) 0%, transparent 50%),
     radial-gradient(circle at 20% 80%, rgba(14, 116, 144, 0.25) 0%, transparent 40%),
-    linear-gradient(180deg, #030712 0%, #0b0f19 50%, #020617 100%);
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 50%, var(--bg-deep) 100%);
 }
+
+/* الشاشات الصغيرة: توهج بحجم مرتبط بعرض الشاشة حتى لا يغمرها البنفسجي.
+   يشمل #preloader لأن شاشة التحميل تكرر نفس التدرج (يمنع وميضاً لونياً عند اختفائها).
+   هذا الملف يُحمَّل بعد الأنماط المضمّنة في index.html فتتغلب قيمه عليها على الهاتف */
+@media (max-width: 768px) {
+  #tsparticles,
+  #preloader {
+    background:
+      radial-gradient(circle 55vw at 70% 18%, rgba(76, 29, 149, 0.35) 0%, transparent 100%),
+      radial-gradient(circle 50vw at 20% 78%, rgba(14, 116, 144, 0.25) 0%, transparent 100%),
+      linear-gradient(180deg, #030712 0%, #0b0f19 50%, #020617 100%);
+  }
+}
+/* #endregion */
 
 /* ==========================================
    3. الهيدر وقائمة التنقل (Header & Navigation)
@@ -132,7 +170,7 @@ body {
 
 .chat-button:hover {
   color: #ffffff;
-  background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+  background: var(--grad-cta);
   border-color: transparent;
   box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
 }
@@ -193,14 +231,14 @@ body {
   letter-spacing: 0; /* أي تباعد بين الحروف يقطع اتصال الحروف العربية */
 
   /* أبيض مائل (مشوب بلمسة سديمية خفيفة) بدل الأبيض الصافي */
-  color: #e9e6f5;
+  color: var(--text-soft);
 
   /* توهج بألوان الفضاء: هالة قريبة بيضاء-بنفسجية، ثم بنفسجية أوسع، ثم فيروزية بعيدة */
   text-shadow:
     0 0 5px rgba(233, 230, 245, 0.14),
     0 0 18px rgba(192, 132, 252, 0.24),
-    0 0 38px rgba(124, 58, 237, 0.20),
-    0 0 70px rgba(103, 232, 249, 0.08);
+    0 0 38px rgba(var(--violet-rgb), 0.20),
+    0 0 70px rgba(165, 243, 252, 0.08);
   animation: title-glow 6s ease-in-out infinite;
 }
 
@@ -210,15 +248,15 @@ body {
     text-shadow:
       0 0 5px rgba(233, 230, 245, 0.10),
       0 0 16px rgba(192, 132, 252, 0.18),
-      0 0 34px rgba(124, 58, 237, 0.15),
-      0 0 64px rgba(103, 232, 249, 0.05);
+      0 0 34px rgba(var(--violet-rgb), 0.15),
+      0 0 64px rgba(165, 243, 252, 0.05);
   }
   50% {
     text-shadow:
       0 0 6px rgba(233, 230, 245, 0.18),
       0 0 22px rgba(192, 132, 252, 0.30),
-      0 0 46px rgba(124, 58, 237, 0.25),
-      0 0 84px rgba(103, 232, 249, 0.11);
+      0 0 46px rgba(var(--violet-rgb), 0.25),
+      0 0 84px rgba(165, 243, 252, 0.11);
   }
 }
 
@@ -236,11 +274,11 @@ body {
   letter-spacing: 0; /* يحافظ على اتصال الحروف العربية */
 
   /* تدرج قطري بلونين فقط: وردي من أعلى اليمين إلى فيروزي في أسفل اليسار */
-  background: linear-gradient(225deg, #f472b6 15%, #3ddcf5 85%);
+  background: linear-gradient(225deg, var(--pink) 15%, var(--cyan-bright) 85%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: #f472b6; /* احتياطي للمتصفحات التي لا تدعم قص الخلفية */
+  color: var(--pink); /* احتياطي للمتصفحات التي لا تدعم قص الخلفية */
 }
 
 /* ---------- سهم التوجيه للأسفل ---------- */
@@ -263,7 +301,7 @@ body {
 }
 
 .scroll-down:hover {
-  color: #f472b6;
+  color: var(--pink);
   border-color: rgba(244, 114, 182, 0.5);
 }
 
@@ -300,7 +338,7 @@ body {
     90deg,
     transparent 0%,
     rgba(236, 72, 153, 0.55) 25%,
-    rgba(139, 92, 246, 0.8) 50%,
+    rgba(var(--violet-rgb), 0.8) 50%,
     rgba(6, 182, 212, 0.55) 75%,
     transparent 100%
   );
@@ -316,9 +354,9 @@ body {
   height: 5px;
   margin: -2.5px 0 0 -2.5px;
   border-radius: 50%;
-  background: #e9e6f5;
+  background: var(--text-soft);
   box-shadow: 0 0 6px 1px rgba(192, 132, 252, 0.45),
-              0 0 16px 3px rgba(103, 232, 249, 0.15);
+              0 0 16px 3px rgba(165, 243, 252, 0.15);
 }
 
 /* توهج بنفسجي ناعم حول الخط */
@@ -331,7 +369,7 @@ body {
   height: 56px;
   background: radial-gradient(
     ellipse at 50% 50%,    /* المركز في منتصف العنصر، أي على الخط */
-    rgba(139, 92, 246, 0.07) 0%,
+    rgba(var(--violet-rgb), 0.07) 0%,
     transparent 70%
   );
 }
@@ -391,7 +429,7 @@ body {
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: 0; /* يحافظ على اتصال الحروف العربية */
-  color: #f8fafc;
+  color: var(--text);
 }
 
 /* شبكة المشاريع */
@@ -415,7 +453,7 @@ body {
   height: var(--card-h);
   border-radius: var(--radius-card);
   overflow: hidden;
-  background: #070a14;
+  background: var(--bg-deep);
   cursor: pointer;
   /* الحالة العادية: ظل عميق وناعم بلا توهج لوني (نفس قاعدة أزرار التواصل) */
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.30),
@@ -432,7 +470,7 @@ body {
   z-index: 3;
   padding: 1px; /* سماكة الحد الملوّن */
   border-radius: inherit;
-  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #06b6d4 100%);
+  background: var(--grad-brand);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -447,7 +485,7 @@ body {
   transform: translateY(-6px);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32),
               0 18px 34px -10px rgba(0, 0, 0, 0.60),
-              0 0 24px rgba(139, 92, 246, 0.35);
+              0 0 24px rgba(var(--violet-rgb), 0.35);
 }
 
 .project-card:hover::before,
@@ -460,7 +498,7 @@ body {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background-color: #070a14;
+  background-color: var(--bg-deep);
 }
 
 /* الصور: رمادية خفيفة فقط لتبقى الألوان حيّة، والتوحيد اللوني يتم بالطبقتين أدناه بدل التعتيم */
@@ -487,7 +525,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(6, 182, 212, 0.25));
+  background: linear-gradient(135deg, rgba(var(--violet-rgb), 0.35), rgba(6, 182, 212, 0.25));
   mix-blend-mode: soft-light;
   pointer-events: none;
 }
@@ -495,9 +533,9 @@ body {
 /* الطبقة الداكنة: تعتيم عام خفيف + تظليل موضعي خلف النص فقط + توهج وردي من الزاوية.
    بهذا تبقى الصورة حيّة ويبقى النص مقروءاً */
 .project-image-wrapper::after {
-  --ov-base: rgba(10, 6, 18, 0.35);    /* التعتيم العام (كان 0.70): ارفع الرقم لتغميق الصورة أكثر */
+  --ov-base: rgba(var(--surface-rgb), 0.35);    /* التعتيم العام (كان 0.70): ارفع الرقم لتغميق الصورة أكثر */
   --ov-glow: rgba(236, 72, 153, 0.30); /* وردي متوهج: ارفع الرقم لإظهاره أكثر */
-  --ov-text: rgba(8, 6, 16, 0.65);     /* التظليل خلف العنوان والوسوم: ارفعه إن صعبت القراءة */
+  --ov-text: rgba(var(--surface-rgb), 0.65);     /* التظليل خلف العنوان والوسوم: ارفعه إن صعبت القراءة */
 
   content: "";
   position: absolute;
@@ -560,7 +598,7 @@ body {
   height: 34px;
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.85);
-  background: rgba(8, 11, 22, 0.45);
+  background: rgba(var(--surface-rgb), 0.45);
   border: none;
   border-radius: 50%;
   opacity: 0.7;
@@ -601,7 +639,7 @@ body {
 }
 
 .project-card:hover .project-tags li {
-  color: #a5f3fc;
+  color: var(--turquoise);
 }
 
 /* بطاقات بلا نافذة بعد (ليس لها open-modal): لا توحي بالتفاعل */
@@ -635,8 +673,8 @@ body {
   cursor: default;
   background:
     radial-gradient(ellipse 120% 100% at 85% 100%, rgba(236, 72, 153, 0.10) 0%, transparent 72%),
-    radial-gradient(ellipse 90% 80% at 10% 0%, rgba(124, 58, 237, 0.14) 0%, transparent 70%),
-    rgba(8, 11, 22, 0.84);
+    radial-gradient(ellipse 90% 80% at 10% 0%, rgba(var(--violet-rgb), 0.14) 0%, transparent 70%),
+    rgba(var(--surface-rgb), 0.84);
 }
 
 .project-card--placeholder::before {
@@ -737,12 +775,12 @@ body {
      خدماتي: نفس القاعدة الداكنة لكن بتوهج بنفسجي (أعلى اليمين) وفيروزي (أسفل اليسار) كما في توهج الخلفية،
      فيبقى التمييز بينهما دون أن يتنافر اللون مع باقي الصفحة */
   --about-fill:
-    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(124, 58, 237, 0.10) 0%, transparent 70%),
-    rgba(8, 11, 22, 0.84);
+    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(var(--violet-rgb), 0.10) 0%, transparent 70%),
+    rgba(var(--surface-rgb), 0.84);
   --services-fill:
-    radial-gradient(ellipse 90% 75% at 100% 0%, rgba(124, 58, 237, 0.30) 0%, transparent 70%),
+    radial-gradient(ellipse 90% 75% at 100% 0%, rgba(var(--violet-rgb), 0.30) 0%, transparent 70%),
     radial-gradient(ellipse 85% 65% at 0% 100%, rgba(14, 116, 144, 0.26) 0%, transparent 70%),
-    rgba(8, 11, 22, 0.88);
+    rgba(var(--surface-rgb), 0.88);
 
   display: grid;
   grid-template-columns: 1.35fr 1fr; /* عني أعرض قليلاً لأن نصها أطول */
@@ -779,7 +817,7 @@ body {
   z-index: -1;
   padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(225deg, #b46bff 0%, #ff5fb0 50%, #3ddcf5 100%);
+  background: linear-gradient(225deg, var(--violet-soft) 0%, var(--pink) 50%, var(--cyan-bright) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -923,7 +961,7 @@ body {
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.05em; /* للأرقام اللاتينية فقط، فلا يقطع اتصال الحروف العربية */
-  color: #f472b6; /* الوردي المميز للموقع، تباينه عالٍ فوق الخلفية الداكنة */
+  color: var(--pink); /* الوردي المميز للموقع، تباينه عالٍ فوق الخلفية الداكنة */
 }
 
 .service-title {
@@ -1066,7 +1104,7 @@ body {
 
 /* الرئيسي: تدرج فيروزي سديمي ← بنفسجي */
 .contact-btn--primary {
-  background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+  background: var(--grad-cta);
 }
 
 .contact-btn--primary:hover {
@@ -1088,7 +1126,7 @@ body {
   z-index: -1;
   padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+  background: var(--grad-cta);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -1114,7 +1152,7 @@ body {
 }
 
 .contact-btn:focus-visible {
-  outline: 2px solid #f9a8d4;
+  outline: 2px solid var(--pink-soft);
   outline-offset: 3px;
 }
 
@@ -1253,9 +1291,9 @@ body {
   width: 3px;
   opacity: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, #ec4899 0%, #8b5cf6 50%, #06b6d4 100%);
+  background: linear-gradient(180deg, var(--pink-strong) 0%, var(--violet) 50%, var(--cyan) 100%);
   box-shadow: 0 0 14px rgba(236, 72, 153, 0.55),
-              0 0 34px rgba(139, 92, 246, 0.45),
+              0 0 34px rgba(var(--violet-rgb), 0.45),
               0 0 60px rgba(6, 182, 212, 0.25);
 }
 
@@ -1276,7 +1314,7 @@ body {
 .modal-slide:not(.intro-slide) {
   position: relative;
   padding: 14px;
-  background: rgba(24, 27, 42, 0.9);
+  background: var(--panel);
 }
 
 /* ---------- حالات تحميل الصورة (spinner / خطأ) ---------- */
@@ -1296,7 +1334,7 @@ body {
   height: 36px;
   margin: -18px 0 0 -18px;
   border: 2px solid rgba(255, 255, 255, 0.15);
-  border-top-color: #f472b6;
+  border-top-color: var(--pink);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -1350,7 +1388,7 @@ body {
   gap: 1.5rem;
   padding: clamp(1.5rem, 5vw, 2.75rem);
   overflow-y: auto;
-  background: rgba(24, 27, 42, 0.9); /* نفس لوحة الصور ليتوحد المظهر */
+  background: var(--panel); /* نفس لوحة الصور ليتوحد المظهر */
   border: none;
 }
 
@@ -1359,7 +1397,7 @@ body {
   font-size: clamp(1.3rem, 3.4vw, 1.75rem);
   font-weight: 700;
   line-height: 1.4;
-  color: #f472b6; /* الوردي المميز للموقع */
+  color: var(--pink); /* الوردي المميز للموقع */
 }
 
 .modal-summary-text {
@@ -1395,7 +1433,7 @@ body {
 }
 
 .dot:hover { background: rgba(255, 255, 255, 0.4); }
-.dot.active { background: #f472b6; }
+.dot.active { background: var(--pink); }
 
 /* ---------- التسمية ---------- */
 .modal-caption {
@@ -1516,7 +1554,7 @@ body {
 .modal-close:focus-visible,
 .slider-arrow:focus-visible,
 .project-card:focus-visible {
-  outline: 2px solid #f9a8d4;
+  outline: 2px solid var(--pink-soft);
   outline-offset: 2px;
 }
 
