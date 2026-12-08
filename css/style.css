@@ -114,7 +114,7 @@ body {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 /* حاوية المحتوى داخل الهيدر */
@@ -195,6 +195,97 @@ body {
   height: 2px;
   background-color: #ffffff;
   border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+/* الهيدر على الشاشات الصغيرة (≤768px) */
+@media (max-width: 768px) {
+  /* الهيدر مضغوط على الجوال */
+  .site-header {
+    padding: 0.6rem 0;
+  }
+
+  .header-container {
+    max-width: 100%;
+    padding-inline: 1rem;
+  }
+
+  /* هدف لمس مريح (44px) */
+  .chat-button {
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .menu-toggle:focus-visible,
+  .chat-button:focus-visible {
+    outline: 2px solid var(--pink-soft);
+    outline-offset: 2px;
+  }
+
+  /* لوحة القائمة المنسدلة تحت الهيدر */
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    background: rgba(3, 7, 18, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+
+  .main-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+  }
+
+  .nav-list a {
+    display: block;
+    padding: 0.9rem 0.5rem;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* تحويل الخطوط الثلاثة إلى × عند فتح القائمة */
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+
+/* زر دردش على الشاشات الصغيرة واللمسية: لا يوجد hover، فيظهر ممتلئاً بالتدرج دائماً
+   (نفس تدرج الزر الرئيسي في قسم التواصل) ليكون أبرز عنصر في الهيدر */
+@media (max-width: 768px), (hover: none) {
+  .chat-button {
+    font-weight: 600;
+    background: var(--grad-cta);
+    border-color: transparent;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.30),
+                0 8px 16px -6px rgba(0, 0, 0, 0.50);
+  }
+
+  .chat-button:active {
+    filter: brightness(0.9);
+    transform: scale(0.97);
+  }
 }
 
 /* ==========================================
@@ -377,15 +468,6 @@ body {
 /* 5. التصميم المتجاوب (Responsive Design) */
 
 @media (max-width: 768px) {
-  /* إخفاء القائمة الرئيسية وإظهار زر القائمة في الأجهزة المحمولة */
-  .main-nav {
-    display: none;
-  }
-  
-  .menu-toggle {
-    display: flex;
-  }
-
   /* تعديل مسافات قسم Hero للهواتف */
   .hero-section {
     padding-top: 6rem;

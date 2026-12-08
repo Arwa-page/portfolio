@@ -439,4 +439,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggleArrow = () => arrow.classList.toggle("is-hidden", window.scrollY > 80);
   window.addEventListener("scroll", toggleArrow, { passive: true });
   toggleArrow();
-});رر
+});
+
+// ==========================================
+// قائمة التنقل على الجوال
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("main-navigation");
+  if (!toggle || !nav) return;
+
+  const mq = window.matchMedia("(max-width: 768px)");
+  const setOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "إغلاق قائمة التنقل" : "فتح قائمة التنقل");
+    nav.classList.toggle("is-open", open);
+  };
+
+  toggle.addEventListener("click", () =>
+    setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".site-header")) setOpen(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  mq.addEventListener("change", () => setOpen(false));
+});
